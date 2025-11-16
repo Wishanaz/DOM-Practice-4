@@ -1,0 +1,125 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: Arial, sans-serif;
+  background: #f5f5f5;
+}
+
+/* Timeline container */
+.timeline {
+  width: 90%;
+  max-width: 700px;
+  margin: 3rem auto;
+  position: relative;
+  padding: 2rem 0;
+}
+
+/* Vertical line */
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: #ccc;
+  transform: translateX(-50%);
+}
+
+/* Remove list style */
+.timeline-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Timeline items */
+.timeline-item {
+  position: relative;
+  width: 50%;
+  padding: 1rem 2rem;
+  box-sizing: border-box;
+  opacity: 0;
+  transition: all 0.6s ease-out;
+}
+
+/* Dot */
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  top: 1rem;
+  width: 1rem;
+  height: 1rem;
+  background: #fff;
+  border: 3px solid #4a90e2;
+  border-radius: 50%;
+}
+
+/* Odd items – left */
+.timeline-item:nth-child(odd) {
+  left: 0;
+  text-align: right;
+  transform: translateX(-50px);
+}
+
+.timeline-item:nth-child(odd)::before {
+  left: 100%; /* dot on line */
+  transform: translateX(-50%);
+}
+
+/* Even items – right */
+.timeline-item:nth-child(even) {
+  left: 50%;
+  text-align: left;
+  transform: translateX(50px);
+}
+
+.timeline-item:nth-child(even)::before {
+  left: 0; /* dot on line */
+  transform: translateX(-50%);
+}
+
+/* Time */
+.timeline-time {
+  font-size: 2.2rem;
+  color: #4a90e2;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  display: block;
+    white-space: nowrap;
+
+}
+
+/* Title */
+.timeline-title {
+    /* white-space: nowrap; */
+  font-size: 1.2rem;
+  margin-bottom: 0.3rem;
+}
+
+/* Body */
+.timeline-body {
+  font-size: 1rem;
+  color: #444;
+  line-height: 1.6;
+}
+
+/* Scroll reveal active state */
+.timeline-item.active:nth-child(odd) {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.timeline-item.active:nth-child(even) {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+
